@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Autorregulación - Refugio</title>
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --card: #FFFDF8;
+      --text: #2F2A24;
+      --muted: #6F675E;
+      --line: #D9CDBC;
+      --accent: #7D8F69;
+      --accent-dark: #556346;
+      --soft: #E7DED0;
+      --danger: #9A6B5B;
+      --shadow: 0 16px 40px rgba(51, 43, 32, .12);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(125,143,105,.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(154,107,91,.12), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .app {
+      width: min(440px, 100%);
+      min-height: min(760px, 94vh);
+      background: var(--card);
+      border: 1px solid rgba(47,42,36,.08);
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 20px 22px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(47,42,36,.07);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #B0A080);
+      position: relative;
+    }
+
+    .mark:after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px solid rgba(255,255,255,.75);
+      border-radius: 50% 50% 45% 45%;
+    }
+
+    .progress-text {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      animation: fade .22s ease;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.05;
+      margin: 0 0 12px;
+      letter-spacing: -.045em;
+    }
+
+    h2 {
+      font-size: 25px;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -.035em;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.45;
+      margin: 0 0 18px;
+    }
+
+    .small {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .option {
+      width: 100%;
+      border: 1px solid rgba(47,42,36,.09);
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px 18px;
+      text-align: left;
+      color: var(--text);
+      box-shadow: 0 8px 18px rgba(51,43,32,.045);
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .option:hover,
+    .option:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(125,143,105,.5);
+      outline: none;
+    }
+
+    .option-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .option-title {
+      font-weight: 750;
+      margin-bottom: 3px;
+      letter-spacing: -.015em;
+    }
+
+    .option-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .primary {
+      border: none;
+      background: var(--accent);
+      color: white;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-weight: 750;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 10px 22px rgba(85,99,70,.18);
+    }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .secondary {
+      border: 1px solid rgba(47,42,36,.1);
+      background: transparent;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 13px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiet {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .strategy-card {
+      background: linear-gradient(180deg, rgba(231,222,208,.45), rgba(255,255,255,.8));
+      border: 1px solid rgba(47,42,36,.08);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 8px;
+    }
+
+    .visual-zone {
+      min-height: 255px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0 8px;
+      border-radius: 30px;
+      background: rgba(244,241,234,.72);
+      border: 1px solid rgba(47,42,36,.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .breath-circle {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: rgba(125,143,105,.24);
+      border: 2px solid rgba(85,99,70,.45);
+      transform: scale(.78);
+      transition: transform 3s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    .breath-circle.inhale {
+      transform: scale(1.35);
+      transition-duration: 3s;
+    }
+
+    .breath-circle.exhale {
+      transform: scale(.78);
+      transition-duration: 6s;
+    }
+
+    .bar-wrap {
+      width: 78%;
+      height: 32px;
+      background: rgba(47,42,36,.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(47,42,36,.08);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 5s linear;
+    }
+
+    .bar-fill.release {
+      transition-duration: 5s;
+      width: 0%;
+    }
+
+    .bar-fill.press {
+      width: 100%;
+      transition-duration: 5s;
+    }
+
+    .texture-guide {
+      width: 82%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg {
+      overflow: visible;
+    }
+
+    .path-bg {
+      stroke: rgba(47,42,36,.15);
+      stroke-width: 14;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .path-fg {
+      stroke: var(--accent);
+      stroke-width: 14;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 6s linear;
+    }
+
+    .path-fg.run {
+      stroke-dashoffset: 0;
+    }
+
+    .step-number {
+      position: absolute;
+      top: 15px;
+      left: 17px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 750;
+    }
+
+    .instruction {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      color: var(--text);
+    }
+
+    .timer {
+      margin-top: 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .steps {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .step {
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(47,42,36,.07);
+      border-radius: 16px;
+      padding: 11px 13px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .step.active-step {
+      color: var(--text);
+      border-color: rgba(125,143,105,.45);
+      background: rgba(125,143,105,.12);
+      font-weight: 750;
+    }
+
+    .safety {
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(154,107,91,.09);
+      color: #6E4639;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .footer-controls {
+      margin-top: auto;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(125,143,105,.12);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Guía de autorregulación del refugio">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>Umbral</div>
+      </div>
+      <div class="progress-text" id="progress">Inicio</div>
+    </header>
+
+    <main>
+      <section class="screen active" id="welcome">
+        <span class="tag">Guía de pausa</span>
+        <h1>Este espacio es para bajar la intensidad.</h1>
+        <p>No tienes que explicar nada. Elige lo que más se parece a lo que sientes ahora.</p>
+        <div class="strategy-card">
+          <p class="small"><strong>Cómo funciona:</strong> en tres decisiones llegarás a una estrategia breve. La pantalla te mostrará el ritmo, la velocidad y el tiempo de cada acción.</p>
+        </div>
+        <div class="spacer"></div>
+        <button class="primary" onclick="go('route', '1 de 3')">Comenzar</button>
+      </section>
+
+      <section class="screen" id="route">
+        <h2>¿Qué necesitas regular ahora?</h2>
+        <p>Elige la opción más parecida. No tiene que ser exacta.</p>
+        <div class="option-list">
+          <button class="option" onclick="go('sensory', '2 de 3')">
+            <div class="option-icon">◐</div>
+            <div>
+              <div class="option-title">Mi cuerpo está saturado</div>
+              <div class="option-desc">Ruido, luz, contacto, movimiento o incomodidad corporal.</div>
+            </div>
+          </button>
+          <button class="option" onclick="go('emotional', '2 de 3')">
+            <div class="option-icon">≈</div>
+            <div>
+              <div class="option-title">Mi emoción está muy intensa</div>
+              <div class="option-desc">Ansiedad, rabia, tristeza, miedo, bloqueo o vergüenza.</div>
+            </div>
+          </button>
+          <button class="option" onclick="go('unknown', '2 de 3')">
+            <div class="option-icon">?</div>
+            <div>
+              <div class="option-title">No sé qué me pasa</div>
+              <div class="option-desc">Solo sé que necesito una pausa.</div>
+            </div>
+          </button>
+        </div>
+        <div class="spacer"></div>
+        <button class="quiet" onclick="go('welcome', 'Inicio')">Volver</button>
+      </section>
+
+      <section class="screen" id="sensory">
+        <h2>¿Qué estímulo te afecta más?</h2>
+        <p>La estrategia se ajustará al tipo de sensación corporal.</p>
+        <div class="option-list">
+          <button class="option" onclick="startStrategy('breath', 'Bajar ruido o luz', 'Mira un punto fijo. Sigue el círculo para reducir la intensidad.', '3 de 3')">
+            <div class="option-icon">◯</div>
+            <div>
+              <div class="option-title">Ruido o luz</div>
+              <div class="option-desc">Demasiados estímulos alrededor.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('texture', 'Recorrido táctil', 'Sigue la línea con tus dedos sobre la textura del asiento.', '3 de 3')">
+            <div class="option-icon">⌇</div>
+            <div>
+              <div class="option-title">Contacto o textura</div>
+              <div class="option-desc">Necesito una sensación táctil más controlada.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('pressure', 'Presión y movimiento pequeño', 'Presiona el asiento cuando la barra suba. Suelta cuando baje.', '3 de 3')">
+            <div class="option-icon">▰</div>
+            <div>
+              <div class="option-title">Necesito moverme</div>
+              <div class="option-desc">Mi cuerpo está inquieto, tenso o incómodo.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('grounding', 'Volver al cuerpo', 'Sigue los pasos. No necesitas pensar mucho.', '3 de 3')">
+            <div class="option-icon">•</div>
+            <div>
+              <div class="option-title">Me siento apagado o desconectado</div>
+              <div class="option-desc">Necesito ubicarme en el presente.</div>
+            </div>
+          </button>
+        </div>
+        <div class="spacer"></div>
+        <button class="quiet" onclick="go('route', '1 de 3')">Volver</button>
+      </section>
+
+      <section class="screen" id="emotional">
+        <h2>¿Qué emoción se parece más?</h2>
+        <p>La guía te dará una acción corporal breve.</p>
+        <div class="option-list">
+          <button class="option" onclick="startStrategy('breath', 'Ansiedad o miedo', 'Inhala cuando el círculo crece. Exhala cuando baja.', '3 de 3')">
+            <div class="option-icon">◯</div>
+            <div>
+              <div class="option-title">Ansiedad o miedo</div>
+              <div class="option-desc">Aceleración, preocupación, alerta o sensación de amenaza.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('pressure', 'Rabia o frustración', 'Descarga tensión presionando el asiento de forma segura.', '3 de 3')">
+            <div class="option-icon">▰</div>
+            <div>
+              <div class="option-title">Rabia o frustración</div>
+              <div class="option-desc">Tensión, irritación o ganas de reaccionar.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('texture', 'Tristeza o vergüenza', 'Elige una textura suave y recórrela lentamente.', '3 de 3')">
+            <div class="option-icon">⌇</div>
+            <div>
+              <div class="option-title">Tristeza o vergüenza</div>
+              <div class="option-desc">Necesidad de pausa, silencio o contención.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('grounding', 'Bloqueo', 'Una acción a la vez. La pantalla lleva el ritmo.', '3 de 3')">
+            <div class="option-icon">•</div>
+            <div>
+              <div class="option-title">No puedo pensar</div>
+              <div class="option-desc">Bloqueo, confusión o dificultad para decidir.</div>
+            </div>
+          </button>
+        </div>
+        <div class="spacer"></div>
+        <button class="quiet" onclick="go('route', '1 de 3')">Volver</button>
+      </section>
+
+      <section class="screen" id="unknown">
+        <h2>Elige lo más parecido.</h2>
+        <p>No necesitas nombrar una emoción. Puedes partir desde el cuerpo.</p>
+        <div class="option-list">
+          <button class="option" onclick="startStrategy('breath', 'Todo es demasiado', 'Reduce estímulos siguiendo un ritmo lento.', '3 de 3')">
+            <div class="option-icon">◯</div>
+            <div>
+              <div class="option-title">Todo es demasiado</div>
+              <div class="option-desc">Ruido, gente, luz o información excesiva.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('grounding', 'No puedo pensar', 'La guía avanza paso a paso.', '3 de 3')">
+            <div class="option-icon">•</div>
+            <div>
+              <div class="option-title">No puedo pensar</div>
+              <div class="option-desc">Necesito una instrucción simple.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('pressure', 'Estoy acelerado', 'Usa presión corporal para descargar activación.', '3 de 3')">
+            <div class="option-icon">▰</div>
+            <div>
+              <div class="option-title">Estoy acelerado</div>
+              <div class="option-desc">Tensión, inquietud o urgencia.</div>
+            </div>
+          </button>
+          <button class="option" onclick="startStrategy('texture', 'Estoy apagado o incómodo', 'Usa una textura como punto de anclaje.', '3 de 3')">
+            <div class="option-icon">⌇</div>
+            <div>
+              <div class="option-title">Estoy apagado o incómodo</div>
+              <div class="option-desc">Necesito volver al cuerpo lentamente.</div>
+            </div>
+          </button>
+        </div>
+        <div class="spacer"></div>
+        <button class="quiet" onclick="go('route', '1 de 3')">Volver</button>
+      </section>
+
+      <section class="screen" id="strategy">
+        <span class="tag" id="strategyType">Estrategia guiada</span>
+        <h2 id="strategyTitle">Estrategia</h2>
+        <p id="strategyIntro">Sigue la guía visual.</p>
+
+        <div class="visual-zone" id="visualZone">
+          <!-- Visual dinámico -->
+        </div>
+
+        <div class="instruction" id="instruction">Preparar</div>
+        <div class="timer" id="timer">00 s</div>
+
+        <div class="steps" id="steps"></div>
+
+        <div class="safety">
+          Si esta estrategia no se siente cómoda, puedes detenerla. Esta guía no reemplaza apoyo profesional.
+        </div>
+
+        <div class="footer-controls">
+          <div class="secondary-row">
+            <button class="secondary" onclick="restartCurrent()">Repetir</button>
+            <button class="secondary" onclick="go('route', '1 de 3')">Cambiar</button>
+          </div>
+          <button class="quiet" onclick="go('welcome', 'Inicio')">Terminar</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let currentMode = null;
+    let interval = null;
+    let timeout = null;
+    let currentTitle = '';
+    let currentIntro = '';
+
+    function clearTimers() {
+      if (interval) clearInterval(interval);
+      if (timeout) clearTimeout(timeout);
+      interval = null;
+      timeout = null;
+    }
+
+    function go(id, progress) {
+      clearTimers();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('progress').textContent = progress || '';
+    }
+
+    function startStrategy(mode, title, intro, progress) {
+      currentMode = mode;
+      currentTitle = title;
+      currentIntro = intro;
+      document.getElementById('strategyTitle').textContent = title;
+      document.getElementById('strategyIntro').textContent = intro;
+      document.getElementById('strategyType').textContent = labelFor(mode);
+      go('strategy', progress);
+      renderStrategy(mode);
+    }
+
+    function restartCurrent() {
+      if (currentMode) {
+        document.getElementById('strategyTitle').textContent = currentTitle;
+        document.getElementById('strategyIntro').textContent = currentIntro;
+        renderStrategy(currentMode);
+      }
+    }
+
+    function labelFor(mode) {
+      if (mode === 'breath') return 'Respiración guiada';
+      if (mode === 'pressure') return 'Presión corporal';
+      if (mode === 'texture') return 'Recorrido táctil';
+      if (mode === 'grounding') return 'Orientación corporal';
+      return 'Estrategia guiada';
+    }
+
+    function renderStrategy(mode) {
+      clearTimers();
+      const visual = document.getElementById('visualZone');
+      const steps = document.getElementById('steps');
+      const instruction = document.getElementById('instruction');
+      const timer = document.getElementById('timer');
+      visual.innerHTML = '';
+      steps.innerHTML = '';
+      instruction.textContent = 'Preparar';
+      timer.textContent = '';
+
+      if (mode === 'breath') renderBreath();
+      if (mode === 'pressure') renderPressure();
+      if (mode === 'texture') renderTexture();
+      if (mode === 'grounding') renderGrounding();
+    }
+
+    function renderBreath() {
+      const visual = document.getElementById('visualZone');
+      visual.innerHTML = '<div class="breath-circle" id="breathCircle">aire</div>';
+      setSteps([
+        'Apoya la espalda en el refugio.',
+        'Inhala cuando el círculo crece.',
+        'Exhala cuando el círculo baja.',
+        'No necesitas hacerlo perfecto.'
+      ]);
+
+      const circle = document.getElementById('breathCircle');
+      let round = 1;
+      const total = 6;
+
+      function cycle() {
+        if (round > total) {
+          document.getElementById('instruction').textContent = 'Terminado';
+          document.getElementById('timer').textContent = 'Puedes repetir o cambiar de estrategia.';
+          circle.className = 'breath-circle';
+          return;
+        }
+
+        document.getElementById('instruction').textContent = 'Inhala';
+        document.getElementById('timer').textContent = `3 s · vuelta ${round} de ${total}`;
+        circle.className = 'breath-circle inhale';
+
+        timeout = setTimeout(() => {
+          document.getElementById('instruction').textContent = 'Exhala lento';
+          document.getElementById('timer').textContent = `6 s · vuelta ${round} de ${total}`;
+          circle.className = 'breath-circle exhale';
+
+          timeout = setTimeout(() => {
+            round++;
+            cycle();
+          }, 6200);
+        }, 3200);
+      }
+
+      cycle();
+    }
+
+    function renderPressure() {
+      const visual = document.getElementById('visualZone');
+      visual.innerHTML = '<div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>';
+      setSteps([
+        'Apoya ambas manos sobre el asiento.',
+        'Presiona cuando la barra sube.',
+        'Suelta cuando la barra baja.',
+        'Descansa antes de repetir.'
+      ]);
+
+      const fill = document.getElementById('barFill');
+      let round = 1;
+      const total = 5;
+
+      function cycle() {
+        if (round > total) {
+          document.getElementById('instruction').textContent = 'Terminado';
+          document.getElementById('timer').textContent = 'Observa si tu cuerpo necesita seguir o pausar.';
+          return;
+        }
+
+        fill.className = 'bar-fill';
+        fill.style.width = '0%';
+        void fill.offsetWidth;
+
+        document.getElementById('instruction').textContent = 'Presiona';
+        document.getElementById('timer').textContent = `5 s · ronda ${round} de ${total}`;
+        fill.className = 'bar-fill press';
+
+        timeout = setTimeout(() => {
+          document.getElementById('instruction').textContent = 'Suelta lento';
+          document.getElementById('timer').textContent = `5 s · ronda ${round} de ${total}`;
+          fill.className = 'bar-fill release';
+
+          timeout = setTimeout(() => {
+            document.getElementById('instruction').textContent = 'Descansa';
+            document.getElementById('timer').textContent = `3 s · ronda ${round} de ${total}`;
+            timeout = setTimeout(() => {
+              round++;
+              cycle();
+            }, 3000);
+          }, 5200);
+        }, 5200);
+      }
+
+      cycle();
+    }
+
+    function renderTexture() {
+      const visual = document.getElementById('visualZone');
+      visual.innerHTML = `
+        <div class="texture-guide">
+          <svg width="260" height="130" viewBox="0 0 260 130" aria-hidden="true">
+            <path class="path-bg" d="M20,90 C65,25 115,25 140,70 S205,120 240,45"/>
+            <path class="path-fg" id="pathFg" d="M20,90 C65,25 115,25 140,70 S205,120 240,45"/>
+          </svg>
+        </div>
+      `;
+      setSteps([
+        'Apoya los dedos sobre la textura del asiento.',
+        'Recorre la textura a la velocidad de la línea.',
+        'Al llegar al final, exhala.',
+        'Repite sin apurarte.'
+      ]);
+
+      const path = document.getElementById('pathFg');
+      let round = 1;
+      const total = 6;
+
+      function cycle() {
+        if (round > total) {
+          document.getElementById('instruction').textContent = 'Terminado';
+          document.getElementById('timer').textContent = 'Elige si quieres seguir, cambiar o terminar.';
+          return;
+        }
+
+        path.classList.remove('run');
+        void path.getBoundingClientRect();
+
+        document.getElementById('instruction').textContent = 'Recorre lento';
+        document.getElementById('timer').textContent = `6 s · recorrido ${round} de ${total}`;
+        path.classList.add('run');
+
+        timeout = setTimeout(() => {
+          document.getElementById('instruction').textContent = 'Pausa y exhala';
+          document.getElementById('timer').textContent = `4 s · recorrido ${round} de ${total}`;
+          timeout = setTimeout(() => {
+            round++;
+            cycle();
+          }, 4200);
+        }, 6200);
+      }
+
+      cycle();
+    }
+
+    function renderGrounding() {
+      const visual = document.getElementById('visualZone');
+      visual.innerHTML = '<div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div><div class="step-number" id="stepNumber">Paso 1 de 3</div>';
+      const stepTexts = [
+        'Mira un punto fijo dentro del refugio.',
+        'Toca una textura del asiento.',
+        'Presiona ambos pies contra el suelo.'
+      ];
+      setSteps(stepTexts);
+
+      const fill = document.getElementById('barFill');
+      let index = 0;
+
+      function step() {
+        if (index >= stepTexts.length) {
+          document.getElementById('instruction').textContent = 'Terminado';
+          document.getElementById('timer').textContent = 'Puedes quedarte en silencio un momento.';
+          markActiveStep(-1);
+          return;
+        }
+
+        document.getElementById('stepNumber').textContent = `Paso ${index + 1} de ${stepTexts.length}`;
+        document.getElementById('instruction').textContent = stepTexts[index];
+        document.getElementById('timer').textContent = '10 s';
+        markActiveStep(index);
+
+        fill.className = 'bar-fill';
+        fill.style.width = '0%';
+        void fill.offsetWidth;
+        fill.style.transitionDuration = '10s';
+        fill.style.width = '100%';
+
+        timeout = setTimeout(() => {
+          index++;
+          step();
+        }, 10200);
+      }
+
+      step();
+    }
+
+    function setSteps(items) {
+      const steps = document.getElementById('steps');
+      steps.innerHTML = items.map((t, i) => `<div class="step" data-step="${i}">${t}</div>`).join('');
+      markActiveStep(0);
+    }
+
+    function markActiveStep(index) {
+      document.querySelectorAll('.step').forEach((el, i) => {
+        el.classList.toggle('active-step', i === index);
+      });
+    }
+  </script>
+</body>
+</html>
